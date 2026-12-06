@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Mustafa KIROĞLU — Software Developer">
+  <rect width="900" height="200" rx="16" fill="#161b22"/>
+  <rect x="0" y="0" width="8" height="200" rx="4" fill="#4493f8"/>
+  <text x="56" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#f0f6fc">Mustafa KIROĞLU</text>
+  <text x="58" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#9198a1">Software Developer · Yazılım Geliştirici</text>
+  <text x="58" y="162" font-family="Consolas, Menlo, monospace" font-size="15" fill="#4493f8">AI · Game Dev · Android · Web · Automation</text>
+</svg>

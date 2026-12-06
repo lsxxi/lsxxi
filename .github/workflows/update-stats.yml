@@ -1,0 +1,79 @@
+name: Update profile stats
+
+# Updates the "GitHub Stats" block in README.md using only the GitHub REST API.
+# No third-party stats service is used. Only PUBLIC repositories are counted.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # once a day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build stats block
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          user=$(gh api "users/$OWNER")
+          followers=$(echo "$user" | jq '.followers')
+          since=$(echo "$user" | jq -r '.created_at[0:4]')
+
+          repos=$(gh api --paginate "users/$OWNER/repos?type=owner&per_page=100" | jq -s 'add // [] | map(select(.fork == false and .private == false and .name != env.OWNER))')
+          count=$(echo "$repos" | jq 'length')
+          stars=$(echo "$repos" | jq 'map(.stargazers_count) | add // 0')
+
+          langs=""
+          for r in $(echo "$repos" | jq -r '.[].name'); do
+            gh api "repos/$OWNER/$r/languages" >> langs.jsonl || true
+            echo >> langs.jsonl
+          done
+          if [ -s langs.jsonl ]; then
+            langs=$(jq -s -r '
+              map(select(type=="object")) | map(to_entries) | add // []
+              | group_by(.key) | map({k: .[0].key, v: (map(.value) | add)})
+              | (map(.v) | add) as $t
+              | sort_by(-.v) | .[0:6]
+              | map("\(.k) \((.v * 1000 / $t | round) / 10)%") | join(" · ")' langs.jsonl)
+          fi
+          [ -z "$langs" ] && langs="none yet"
+          today=$(date -u +%Y-%m-%d)
+
+          {
+            echo "<!-- STATS:START -->"
+            echo "| Public repositories | Total stars | Followers | Member since |"
+            echo "|:---:|:---:|:---:|:---:|"
+            echo "| $count | $stars | $followers | $since |"
+            echo
+            echo "_Top languages in public repositories:_ $langs"
+            echo
+            echo "<sub>Generated from the GitHub API by a GitHub Actions workflow in this repository. Last update: $today</sub>"
+            echo "<!-- STATS:END -->"
+          } > block.md
+
+          awk '
+            /<!-- STATS:START -->/ { while ((getline line < "block.md") > 0) print line; skip=1; next }
+            /<!-- STATS:END -->/ { skip=0; next }
+            !skip { print }
+          ' README.md > README.new && mv README.new README.md
+          rm -f block.md langs.jsonl
+
+      - name: Commit if changed
+        run: |
+          # Ignore the date line so the README is only committed when real numbers change.
+          if git diff -U0 README.md | grep '^[+-][^+-]' | grep -qv 'Last update:'; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "chore: update profile stats"
+            git push
+          else
+            echo "No change in stats."
+          fi
