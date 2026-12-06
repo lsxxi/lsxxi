@@ -14,14 +14,14 @@ This profile is the home for those projects. They will be published here step by
 
 **Focus areas**
 
-| | Area | |
-|---|---|---|
-| 💻 | **Software Development** | General-purpose applications and tools |
-| 🤖 | **Artificial Intelligence** | AI-assisted tools and experiments |
-| 🎮 | **Game Development** | Games built with the Godot Engine |
-| 📱 | **Android Development** | Mobile applications for Android |
-| 🌐 | **Web Development** | Websites and web applications |
-| ⚙️ | **Automation Systems** | Scripts and tools that automate repetitive work |
+| Area | What I build |
+|---|---|
+| 💻 **Software Development** | General-purpose applications and tools |
+| 🤖 **Artificial Intelligence** | AI-assisted tools and experiments |
+| 🎮 **Game Development** | Games built with the Godot Engine |
+| 📱 **Android Development** | Mobile applications for Android |
+| 🌐 **Web Development** | Websites and web applications |
+| ⚙️ **Automation Systems** | Scripts and tools that automate repetitive work |
 
 ## 🛠️ Technologies
 
@@ -110,14 +110,14 @@ Bu profil, bu projelerin yayınlanacağı yerdir. Projeler aşağıdaki kategori
 
 ### 🧭 Geliştirme Alanları
 
-| | Alan | |
-|---|---|---|
-| 💻 | **Yazılım Geliştirme** | Genel amaçlı uygulamalar ve araçlar |
-| 🤖 | **Yapay Zekâ** | Yapay zekâ destekli araçlar ve denemeler |
-| 🎮 | **Oyun Geliştirme** | Godot Engine ile geliştirilen oyunlar |
-| 📱 | **Android Geliştirme** | Android mobil uygulamaları |
-| 🌐 | **Web Geliştirme** | Web siteleri ve web uygulamaları |
-| ⚙️ | **Otomasyon Sistemleri** | Tekrarlayan işleri otomatikleştiren betikler ve araçlar |
+| Alan | Neler geliştiriyorum |
+|---|---|
+| 💻 **Yazılım Geliştirme** | Genel amaçlı uygulamalar ve araçlar |
+| 🤖 **Yapay Zekâ** | Yapay zekâ destekli araçlar ve denemeler |
+| 🎮 **Oyun Geliştirme** | Godot Engine ile geliştirilen oyunlar |
+| 📱 **Android Geliştirme** | Android mobil uygulamaları |
+| 🌐 **Web Geliştirme** | Web siteleri ve web uygulamaları |
+| ⚙️ **Otomasyon Sistemleri** | Tekrarlayan işleri otomatikleştiren betikler ve araçlar |
 
 ### 🗂️ Proje Kategorileri
 
