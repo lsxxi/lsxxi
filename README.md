@@ -86,11 +86,11 @@ Projects will appear in the categories above as they are published. Until then, 
 <!-- STATS:START -->
 | Public repositories | Total stars | Followers | Member since |
 |:---:|:---:|:---:|:---:|
-| 1 | 0 | 0 | 2026 |
+| 2 | 0 | 0 | 2026 |
 
-_Top languages in public repositories:_ Python 96.7% · Batchfile 3.3%
+_Top languages in public repositories:_ Python 68.7% · GDScript 24.4% · GDShader 4.1% · Shell 1.2% · Batchfile 1% · PowerShell 0.7%
 
-<sub>Generated from the GitHub API by a GitHub Actions workflow in this repository. Last update: 2026-12-07</sub>
+<sub>Generated from the GitHub API by a GitHub Actions workflow in this repository. Last update: 2026-12-23</sub>
 <!-- STATS:END -->
 
 ## 📫 Contact
